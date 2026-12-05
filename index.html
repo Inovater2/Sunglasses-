@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE VISION | نظارات فخمة</title>
+
+<!-- خطوط فخمة -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ========== المتغيرات ========== */
+:root{
+  --gold: #c9a961;
+  --gold-light: #e6d3a3;
+  --gold-dark: #a88742;
+  --black: #0a0a0a;
+  --black-soft: #141414;
+  --gray-100: #f5f5f5;
+  --gray-400: #999;
+  --gray-600: #666;
+  --white: #ffffff;
+  --transition: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ========== إعادة تعيين ========== */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Tajawal', sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+
+/* ========== شريط التمرير ========== */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
+
+/* ========== الحاوية ========== */
+.container{
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+/* ========== شريط التنبيه العلوي ========== */
+.top-bar{
+  background:linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  color:var(--black);
+  text-align:center;
+  padding:10px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:1px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.top-bar span{
+  display:inline-block;
+  animation:slideText 20s linear infinite;
+}
+@keyframes slideText{
+  0%{transform:translateX(100%);}
+  100%{transform:translateX(-100%);}
+}
+
+/* ========== شريط التنقل ========== */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  padding:20px 0;
+  transition:all 0.5s var(--transition);
+  background:transparent;
+}
+.navbar.scrolled{
+  background:rgba(10,10,10,0.95);
+  backdrop-filter:blur(20px);
+  padding:12px 0;
+  border-bottom:1px solid rgba(201,169,97,0.2);
+}
+.nav-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:3px;
+  color:var(--white);
+}
+.logo span{
+  color:var(--gold);
+}
+.nav-links{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+.nav-links a{
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:1px;
+  position:relative;
+  transition:color 0.3s;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;
+  right:0;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  transition:width 0.4s var(--transition);
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-icons{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+.icon-btn{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(201,169,97,0.3);
+  transition:all 0.3s;
+  position:relative;
+}
+.icon-btn:hover{
+  background:var(--gold);
+  color:var(--black);
+  border-color:var(--gold);
+}
+.cart-count{
+  position:absolute;
+  top:-4px;
+  left:-4px;
+  background:var(--gold);
+  color:var(--black);
+  font-size:11px;
+  font-weight:700;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+}
+.menu-toggle{display:none;font-size:24px;}
+
+/* ========== قسم البطل ========== */
+.hero{
+  height:100vh;
+  min-height:700px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:radial-gradient(ellipse at center, #1a1a1a 0%, #000 80%);
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=1920&q=80') center/cover;
+  opacity:0.25;
+  z-index:0;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.95) 100%);
+  z-index:1;
+}
+
+/* دوائر ذهبية زخرفية */
+.hero-decor{
+  position:absolute;
+  border:1px solid rgba(201,169,97,0.15);
+  border-radius:50%;
+  z-index:1;
+  pointer-events:none;
+}
+.hero-decor.d1{width:600px;height:600px;top:-200px;left:-200px;animation:rotate 40s linear infinite;}
+.hero-decor.d2{width:400px;height:400px;bottom:-100px;right:-100px;animation:rotate 30s linear infinite reverse;}
+.hero-decor.d3{width:200px;height:200px;top:50%;right:20%;animation:float 6s ease-in-out infinite;}
+@keyframes rotate{to{transform:rotate(360deg);}}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-30px);}
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+  animation:fadeUp 1.2s var(--transition) both;
+}
+.hero-subtitle{
+  display:inline-block;
+  color:var(--gold);
+  font-size:14px;
+  letter-spacing:6px;
+  font-weight:500;
+  margin-bottom:24px;
+  padding:8px 20px;
+  border:1px solid var(--gold);
+  border-radius:50px;
+  animation:fadeUp 1.2s var(--transition) 0.1s both;
+}
+.hero-title{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(48px, 7vw, 96px);
+  font-weight:900;
+  line-height:1.05;
+  margin-bottom:28px;
+  animation:fadeUp 1.2s var(--transition) 0.2s both;
+}
+.hero-title .gold{color:var(--gold);font-style:italic;}
+.hero-desc{
+  font-size:18px;
+  color:var(--gray-400);
+  max-width:520px;
+  margin-bottom:44px;
+  animation:fadeUp 1.2s var(--transition) 0.3s both;
+}
+.hero-cta{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  animation:fadeUp 1.2s var(--transition) 0.4s both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* الأزرار */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:18px 40px;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:2px;
+  border-radius:4px;
+  transition:all 0.4s var(--transition);
+  position:relative;
+  overflow:hidden;
+}
+.btn-primary{
+  background:var(--gold);
+  color:var(--black);
+}
+.btn-primary:hover{
+  background:var(--gold-light);
+  transform:translateY(-3px);
+  box-shadow:0 20px 40px rgba(201,169,97,0.3);
+}
+.btn-outline{
+  border:1px solid var(--gold);
+  color:var(--gold);
+}
+.btn-outline:hover{
+  background:var(--gold);
+  color:var(--black);
+  transform:translateY(-3px);
+}
+
+/* مؤشر التمرير */
+.scroll-indicator{
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  color:var(--gray-400);
+  font-size:12px;
+  letter-spacing:3px;
+}
+.scroll-line{
+  width:1px;
+  height:60px;
+  background:linear-gradient(180deg, var(--gold), transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:0.3;transform:scaleY(0.5);transform-origin:top;}
+  50%{opacity:1;transform:scaleY(1);}
+}
+
+/* ========== الأقسام العامة ========== */
+section{padding:120px 0;position:relative;}
+.section-header{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 80px;
+}
+.section-label{
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:6px;
+  font-weight:500;
+  margin-bottom:16px;
+  display:block;
+}
+.section-title{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(36px, 5vw, 56px);
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:20px;
+}
+.section-desc{
+  color:var(--gray-400);
+  font-size:17px;
+}
+
+/* ========== قسم المجموعات ========== */
+.collections{
+  background:var(--black-soft);
+}
+.collections-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+}
+.collection-card{
+  position:relative;
+  height:520px;
+  border-radius:8px;
+  overflow:hidden;
+  cursor:pointer;
+}
+.collection-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1.2s var(--transition);
+}
+.collection-card:hover img{transform:scale(1.1);}
+.collection-card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, transparent 40%, rgba(10,10,10,0.95) 100%);
+  transition:opacity 0.5s;
+}
+.collection-card:hover::after{
+  background:linear-gradient(180deg, rgba(10,10,10,0.3) 40%, rgba(10,10,10,0.98) 100%);
+}
+.collection-info{
+  position:absolute;
+  bottom:0;
+  right:0;
+  left:0;
+  padding:32px;
+  z-index:2;
+  transform:translateY(20px);
+  transition:transform 0.5s var(--transition);
+}
+.collection-card:hover .collection-info{transform:translateY(0);}
+.collection-tag{
+  display:inline-block;
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+.collection-name{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.collection-link{
+  color:var(--white);
+  font-size:14px;
+  letter-spacing:2px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.collection-card:hover .collection-link{opacity:1;}
+.collection-link::after{
+  content:'←';
+  transition:transform 0.3s;
+}
+.collection-link:hover::after{transform:translateX(-6px);}
+
+/* ========== قسم المنتجات ========== */
+.products{background:var(--black);}
+.products-filter{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:60px;
+  flex-wrap:wrap;
+}
+.filter-btn{
+  padding:10px 28px;
+  font-size:14px;
+  letter-spacing:1px;
+  border:1px solid rgba(201,169,97,0.3);
+  border-radius:50px;
+  color:var(--gray-400);
+  transition:all 0.3s;
+}
+.filter-btn:hover,
+.filter-btn.active{
+  background:var(--gold);
+  color:var(--black);
+  border-color:var(--gold);
+}
+
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:32px;
+}
+.product-card{
+  background:var(--black-soft);
+  border:1px solid rgba(201,169,97,0.1);
+  border-radius:8px;
+  overflow:hidden;
+  transition:all 0.5s var(--transition);
+  position:relative;
+}
+.product-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px rgba(0,0,0,0.6);
+}
+.product-image{
+  position:relative;
+  height:300px;
+  overflow:hidden;
+  background:#1a1a1a;
+}
+.product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 0.8s var(--transition);
+}
+.product-card:hover .product-image img{transform:scale(1.08);}
+.product-badge{
+  position:absolute;
+  top:16px;
+  right:16px;
+  background:var(--gold);
+  color:var(--black);
+  padding:6px 14px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  border-radius:3px;
+}
+.product-actions{
+  position:absolute;
+  bottom:16px;
+  left:16px;
+  right:16px;
+  display:flex;
+  gap:8px;
+  transform:translateY(120%);
+  transition:transform 0.4s var(--transition);
+}
+.product-card:hover .product-actions{transform:translateY(0);}
+.action-btn{
+  flex:1;
+  background:rgba(10,10,10,0.9);
+  backdrop-filter:blur(10px);
+  color:var(--white);
+  padding:12px;
+  font-size:13px;
+  letter-spacing:1px;
+  border-radius:4px;
+  transition:all 0.3s;
+  border:1px solid rgba(201,169,97,0.3);
+}
+.action-btn:hover{
+  background:var(--gold);
+  color:var(--black);
+}
+
+.product-info{
+  padding:24px;
+  text-align:center;
+}
+.product-brand{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+.product-name{
+  font-family:'Playfair Display', serif;
+  font-size:20px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+.product-price{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  font-size:18px;
+  color:var(--gold);
+  font-weight:700;
+}
+.product-price .old{
+  color:var(--gray-600);
+  text-decoration:line-through;
+  font-size:14px;
+  font-weight:400;
+}
+
+/* ========== قسم القصة ========== */
+.story{
+  background:var(--black-soft);
+  overflow:hidden;
+}
+.story-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.story-image{
+  position:relative;
+  height:600px;
+  border-radius:8px;
+  overflow:hidden;
+}
+.story-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.story-image::after{
+  content:'';
+  position:absolute;
+  inset:20px;
+  border:1px solid var(--gold);
+  pointer-events:none;
+}
+.story-content .section-label{text-align:right;}
+.story-content .section-title{text-align:right;}
+.story-text{
+  color:var(--gray-400);
+  font-size:17px;
+  margin-bottom:24px;
+}
+.story-stats{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+  margin:40px 0;
+  padding:32px 0;
+  border-top:1px solid rgba(201,169,97,0.2);
+  border-bottom:1px solid rgba(201,169,97,0.2);
+}
+.stat-number{
+  font-family:'Playfair Display', serif;
+  font-size:36px;
+  font-weight:700;
+  color:var(--gold);
+}
+.stat-label{
+  font-size:13px;
+  color:var(--gray-400);
+  letter-spacing:1px;
+}
+
+/* ========== قسم المميزات ========== */
+.features{
+  background:var(--black);
+}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:32px;
+}
+.feature-card{
+  text-align:center;
+  padding:48px 24px;
+  border:1px solid rgba(201,169,97,0.15);
+  border-radius:8px;
+  transition:all 0.4s var(--transition);
+}
+.feature-card:hover{
+  border-color:var(--gold);
+  background:rgba(201,169,97,0.03);
+  transform:translateY(-8px);
+}
+.feature-icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 24px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  font-size:28px;
+  color:var(--gold);
+  transition:all 0.4s;
+}
+.feature-card:hover .feature-icon{
+  background:var(--gold);
+  color:var(--black);
+  transform:rotate(360deg);
+}
+.feature-title{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.feature-desc{
+  color:var(--gray-400);
+  font-size:14px;
+}
+
+/* ========== قسم الشهادات ========== */
+.testimonials{
+  background:var(--black-soft);
+  position:relative;
+  overflow:hidden;
+}
+.testimonials::before{
+  content:'"';
+  position:absolute;
+  top:40px;
+  right:50%;
+  transform:translateX(50%);
+  font-family:'Playfair Display', serif;
+  font-size:300px;
+  color:rgba(201,169,97,0.05);
+  line-height:1;
+  pointer-events:none;
+}
+.testimonials-slider{
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.testimonial{
+  display:none;
+  animation:fadeIn 0.8s ease;
+}
+.testimonial.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.testimonial-text{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(20px, 3vw, 32px);
+  font-style:italic;
+  line-height:1.6;
+  margin-bottom:40px;
+  color:var(--gray-100);
+}
+.testimonial-author{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.testimonial-avatar{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  object-fit:cover;
+  margin-bottom:8px;
+}
+.testimonial-name{
+  font-size:18px;
+  font-weight:700;
+  color:var(--gold);
+}
+.testimonial-role{
+  font-size:13px;
+  color:var(--gray-400);
+  letter-spacing:2px;
+}
+.slider-dots{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:48px;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:rgba(201,169,97,0.3);
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.dot.active{
+  background:var(--gold);
+  width:32px;
+  border-radius:5px;
+}
+
+/* ========== قسم النشرة ========== */
+.newsletter{
+  background:linear-gradient(135deg, var(--black-soft), #1a1a1a);
+  text-align:center;
+  padding:100px 0;
+  position:relative;
+  overflow:hidden;
+}
+.newsletter::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:50%;
+  transform:translateX(-50%);
+  width:800px;
+  height:800px;
+  border:1px solid rgba(201,169,97,0.1);
+  border-radius:50%;
+  pointer-events:none;
+}
+.newsletter-content{
+  position:relative;
+  z-index:1;
+  max-width:600px;
+  margin:0 auto;
+}
+.newsletter-form{
+  display:flex;
+  gap:12px;
+  margin-top:40px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.newsletter-form input{
+  flex:1;
+  min-width:250px;
+  padding:18px 24px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(201,169,97,0.3);
+  border-radius:4px;
+  color:var(--white);
+  font-family:inherit;
+  font-size:15px;
+  transition:border-color 0.3s;
+}
+.newsletter-form input:focus{
+  outline:none;
+  border-color:var(--gold);
+}
+.newsletter-form input::placeholder{color:var(--gray-600);}
+
+/* ========== التذييل ========== */
+.footer{
+  background:var(--black);
+  padding:80px 0 32px;
+  border-top:1px solid rgba(201,169,97,0.15);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px;
+  margin-bottom:60px;
+}
+.footer-brand .logo{margin-bottom:20px;}
+.footer-desc{
+  color:var(--gray-400);
+  font-size:15px;
+  margin-bottom:24px;
+  max-width:320px;
+}
+.social-links{
+  display:flex;
+  gap:12px;
+}
+.social-links a{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(201,169,97,0.3);
+  border-radius:50%;
+  color:var(--gold);
+  transition:all 0.3s;
+}
+.social-links a:hover{
+  background:var(--gold);
+  color:var(--black);
+  transform:translateY(-4px);
+}
+.footer-col h4{
+  font-family:'Playfair Display', serif;
+  font-size:18px;
+  margin-bottom:24px;
+  color:var(--gold);
+}
+.footer-col ul li{
+  margin-bottom:14px;
+}
+.footer-col ul li a{
+  color:var(--gray-400);
+  font-size:15px;
+  transition:color 0.3s;
+}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-bottom{
+  padding-top:32px;
+  border-top:1px solid rgba(201,169,97,0.1);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--gray-600);
+  font-size:14px;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+/* ========== تأثيرات الظهور ========== */
+.reveal{
+  opacity:0;
+  transform:translateY(50px);
+  transition:opacity 0.9s var(--transition), transform 0.9s var(--transition);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ========== الاستجابة ========== */
+@media (max-width: 1024px){
+  .collections-grid{grid-template-columns:1fr;}
+  .collection-card{height:400px;}
+  .story-grid{grid-template-columns:1fr;gap:48px;}
+  .story-image{height:450px;}
+  .features-grid{grid-template-columns:repeat(2, 1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+
+@media (max-width: 768px){
+  .container{padding:0 20px;}
+  section{padding:80px 0;}
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:80%;
+    max-width:320px;
+    height:100vh;
+    background:var(--black-soft);
+    flex-direction:column;
+    justify-content:center;
+    gap:32px;
+    transition:right 0.5s var(--transition);
+    border-left:1px solid rgba(201,169,97,0.2);
+    z-index:999;
+  }
+  .nav-links.active{right:0;}
+  .nav-links a{font-size:20px;}
+  .menu-toggle{display:block;}
+  .hero-cta{flex-direction:column;align-items:stretch;}
+  .btn{justify-content:center;}
+  .features-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:40px;}
+  .story-stats{grid-template-columns:1fr;gap:16px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- شريط التنبيه -->
+<div class="top-bar">
+  <span>✦ شحن مجاني لجميع الطلبات فوق 1000 ريال ✦ إصدار محدود من تشكيلة 2025 ✦</span>
+</div>
+
+<!-- شريط التنقل -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">LUXE<span>VISION</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#collections">المجموعات</a></li>
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#story">قصتنا</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="بحث">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="السلة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="القائمة">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- قسم البطل -->
+<section class="hero" id="home">
+  <div class="hero-decor d1"></div>
+  <div class="hero-decor d2"></div>
+  <div class="hero-decor d3"></div>
+  <div class="container hero-content">
+    <span class="hero-subtitle">مجموعة 2025 الحصرية</span>
+    <h1 class="hero-title">
+      أناقة تُرى<br>
+      <span class="gold">وجاذبية</span> تُحس
+    </h1>
+    <p class="hero-desc">
+      اكتشف تشكيلة استثنائية من النظارات الفاخرة، حيث تلتقي الحرفية اليدوية بالتصميم العصري لتمنحك إطلالة لا تُنسى.
+    </p>
+    <div class="hero-cta">
+      <a href="#products" class="btn btn-primary">
+        تسوق الآن
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <a href="#story" class="btn btn-outline">اكتشف قصتنا</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- المجموعات -->
+<section class="collections" id="collections">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">مجموعاتنا</span>
+      <h2 class="section-title">اختر أسلوبك</h2>
+      <p class="section-desc">ثلاث مجموعات مصممة بعناية لتناسب كل شخصية وكل مناسبة</p>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card reveal">
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&q=80" alt="كلاسيك">
+        <div class="collection-info">
+          <span class="collection-tag">CLASSIC</span>
+          <h3 class="collection-name">المجموعة الكلاسيكية</h3>
+          <a href="#products" class="collection-link">استكشف المجموعة</a>
+        </div>
+      </div>
+      <div class="collection-card reveal">
+        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?w=800&q=80" alt="عصري">
+        <div class="collection-info">
+          <span class="collection-tag">MODERN</span>
+          <h3 class="collection-name">المجموعة العصرية</h3>
+          <a href="#products" class="collection-link">استكشف المجموعة</a>
+        </div>
+      </div>
+      <div class="collection-card reveal">
+        <img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?w=800&q=80" alt="رياضي">
+        <div class="collection-info">
+          <span class="collection-tag">SPORT</span>
+          <h3 class="collection-name">المجموعة الرياضية</h3>
+          <a href="#products" class="collection-link">استكشف المجموعة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- المنتجات -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">الأكثر مبيعاً</span>
+      <h2 class="section-title">منتجات مختارة</h2>
+      <p class="section-desc">قطع فريدة من أرقى الدور العالمية، بانتقاء حصري لك</p>
+    </div>
+
+    <div class="products-filter reveal">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="sun">شمسية</button>
+      <button class="filter-btn" data-filter="optical">طبية</button>
+      <button class="filter-btn" data-filter="sport">رياضية</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- سيتم تعبئتها بالجافاسكربت -->
+    </div>
+  </div>
+</section>
+
+<!-- قصة العلامة -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-image reveal">
+        <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=800&q=80" alt="حرفية">
+      </div>
+      <div class="story-content reveal">
+        <span class="section-label">قصتنا</span>
+        <h2 class="section-title">إرث من الحرفية منذ 1985</h2>
+        <p class="story-text">
+          منذ أكثر من ثلاثة عقود، كرّسنا شغفنا لصناعة نظارات تجمع بين الفن والوظيفة. كل إطار يحمل بصمة حرفيين مهرة، وكل تفصيل يُصمم ليدوم مدى الحياة.
+        </p>
+        <p class="story-text">
+          نؤمن أن النظارة ليست مجرد أداة، بل امتداد لشخصيتك وتعبير عن ذوقك الرفيع.
+        </p>
+        <div class="story-stats">
+          <div class="stat">
+            <div class="stat-number" data-target="40">0</div>
+            <div class="stat-label">سنة خبرة</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-target="120">0</div>
+            <div class="stat-label">دولة حول العالم</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-target="50000">0</div>
+            <div class="stat-label">عميل سعيد</div>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-outline">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- المميزات -->
+<section class="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">لماذا نحن</span>
+      <h2 class="section-title">تجربة استثنائية</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">✦</div>
+        <h3 class="feature-title">صناعة يدوية</h3>
+        <p class="feature-desc">كل إطار يُصنع بأيدي حرفيين بخبرة تتجاوز 20 عاماً</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">◇</div>
+        <h3 class="feature-title">مواد فاخرة</h3>
+        <p class="feature-desc">أسيتات إيطالي وتيتانيوم نقي وعدسات ألمانية</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">◈</div>
+        <h3 class="feature-title">ضمان مدى الحياة</h3>
+        <p class="feature-desc">ضمان شامل على جميع منتجاتنا مع صيانة مجانية</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">❖</div>
+        <h3 class="feature-title">شحن سريع</h3>
+        <p class="feature-desc">توصيل مجاني خلال 24 ساعة لجميع مدن المملكة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- الشهادات -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">آراء عملائنا</span>
+      <h2 class="section-title">قالوا عنا</h2>
+    </div>
+    <div class="testimonials-slider reveal">
+      <div class="testimonial active">
+        <p class="testimonial-text">"تجربة تسوق لا تُنسى، جودة استثنائية وتفاصيل تخطف الأنفاس. كل قطعة أقتنيها من هنا تحكي قصة."</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="سارة">
+          <span class="testimonial-name">سارة الأحمد</span>
+          <span class="testimonial-role">مصممة أزياء</span>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">"الاهتمام بالتفاصيل في LUXE VISION لا مثيل له. من التغليف إلى التصميم، كل شيء يعكس الرقي والفخامة."</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="خالد">
+          <span class="testimonial-name">خالد المنصوري</span>
+          <span class="testimonial-role">رجل أعمال</span>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">"أفضل استثمار في إطلالتي. النظارات مريحة وعصرية، وخدمة العملاء استثنائية بكل معنى الكلمة."</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt="نورة">
+          <span class="testimonial-name">نورة العتيبي</span>
+          <span class="testimonial-role">مديرة تسويق</span>
+        </div>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- النشرة البريدية -->
+<section class="newsletter">
+  <div class="container newsletter-content reveal">
+    <span class="section-label">انضم إلينا</span>
+    <h2 class="section-title">كن أول من يعرف</h2>
+    <p class="section-desc">اشترك في نشرتنا لتصلك أحدث المجموعات والعروض الحصرية قبل الجميع</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset(); alert('تم الاشتراك بنجاح ✦');">
+      <input type="email" placeholder="بريدك الإلكتروني" required>
+      <button type="submit" class="btn btn-primary">اشترك الآن</button>
+    </form>
+  </div>
+</section>
+
+<!-- التذييل -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">LUXE<span>VISION</span></a>
+        <p class="footer-desc">وجهتك الأولى للنظارات الفاخرة في الشرق الأوسط. أناقة، جودة، وحرفية لا تُضاهى.</p>
+        <div class="social-links">
+          <a href="#" aria-label="انستغرام">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="تويتر">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <a href="#" aria-label="فيسبوك">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>تسوق</h4>
+        <ul>
+          <li><a href="#products">نظارات شمسية</a></li>
+          <li><a href="#products">نظارات طبية</a></li>
+          <li><a href="#products">نظارات رياضية</a></li>
+          <li><a href="#collections">الإصدارات المحدودة</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>الشركة</h4>
+        <ul>
+          <li><a href="#story">من نحن</a></li>
+          <li><a href="#">الوظائف</a></li>
+          <li><a href="#">المدونة</a></li>
+          <li><a href="#">الشراكات</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>الدعم</h4>
+        <ul>
+          <li><a href="#">اتصل بنا</a></li>
+          <li><a href="#">الشحن والإرجاع</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+          <li><a href="#">الضمان</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE VISION. جميع الحقوق محفوظة.</p>
+      <p>صُنع بشغف ✦ الرياض، المملكة العربية السعودية</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ========== بيانات المنتجات ========== */
+const products = [
+  {
+    id: 1,
+    brand: 'GUCCI',
+    name: 'إطار أيقوني ذهبي',
+    price: 2400,
+    oldPrice: 3200,
+    category: 'sun',
+    badge: 'الأكثر مبيعاً',
+    image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80'
+  },
+  {
+    id: 2,
+    brand: 'PRADA',
+    name: 'نظارة عصرية سوداء',
+    price: 1850,
+    category: 'optical',
+    image: 'https://images.unsplash.com/photo-1577803645773-f96470509666?w=600&q=80'
+  },
+  {
+    id: 3,
+    brand: 'DIOR',
+    name: 'إطار معدني رفيع',
+    price: 2900,
+    oldPrice: 3500,
+    category: 'optical',
+    badge: 'جديد',
+    image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=600&q=80'
+  },
+  {
+    id: 4,
+    brand: 'TOM FORD',
+    name: 'نظارة شمسية كلاسيك',
+    price: 3200,
+    category: 'sun',
+    image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80'
+  },
+  {
+    id: 5,
+    brand: 'OAKLEY',
+    name: 'نظارة رياضية خفيفة',
+    price: 1500,
+    category: 'sport',
+    image: 'https://images.unsplash.com/photo-1509695507497-903c140c43b0?w=600&q=80'
+  },
+  {
+    id: 6,
+    brand: 'RAY-BAN',
+    name: 'إطار دائرية كلاسيكي',
+    price: 1200,
+    oldPrice: 1600,
+    category: 'optical',
+    badge: 'خصم',
+    image: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600&q=80'
+  },
+  {
+    id: 7,
+    brand: 'VERSACE',
+    name: 'نظارة فاخرة مطعمة',
+    price: 3600,
+    category: 'sun',
+    image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80'
+  },
+  {
+    id: 8,
+    brand: 'NIKE',
+    name: 'نظارة رياضية داكنة',
+    price: 1100,
+    category: 'sport',
+    image: 'https://images.unsplash.com/photo-1580256084367-6f7b1ac9b02d?w=600&q=80'
+  }
+];
+
+/* ========== عرض المنتجات ========== */
+const grid = document.getElementById('productsGrid');
+let cartCounter = 0;
+
+function renderProducts(filter = 'all'){
+  grid.innerHTML = '';
+  const filtered = filter === 'all' 
+    ? products 
+    : products.filter(p => p.category === filter);
+
+  filtered.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'product-card reveal';
+    card.style.transitionDelay = `${i * 0.05}s`;
+    card.innerHTML = `
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart(${p.id})">أضف للسلة</button>
+          <button class="action-btn" aria-label="المفضلة">♥</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <h3 class="product-name">${p.name}</h3>
+        <div class="product-price">
+          <span>${p.price.toLocaleString()} ر.س</span>
+          ${p.oldPrice ? `<span class="old">${p.oldPrice.toLocaleString()} ر.س</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // مراقبة الظهور للبطاقات الجديدة
+  observeReveals();
+}
+
+/* ========== فلترة المنتجات ========== */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+/* ========== إضافة للسلة ========== */
+function addToCart(id){
+  cartCounter++;
+  document.getElementById('cartCount').textContent = cartCounter;
+  const badge = document.getElementById('cartCount');
+  badge.style.transform = 'scale(1.5)';
+  setTimeout(() => badge.style.transform = 'scale(1)', 300);
+}
+
+/* ========== شريط التنقل ========== */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ========== قائمة الموبايل ========== */
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('active'));
+});
+
+/* ========== تأثيرات الظهور ========== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+function observeReveals(){
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+}
+
+/* ========== عدادات الإحصائيات ========== */
+function animateCounters(){
+  document.querySelectorAll('.stat-number').forEach(counter => {
+    const target = +counter.dataset.target;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+    
+    const update = () => {
+      current += step;
+      if (current < target){
+        counter.textContent = Math.floor(current).toLocaleString();
+        requestAnimationFrame(update);
+      } else {
+        counter.textContent = target >= 1000 
+          ? (target/1000) + 'K+' 
+          : target + '+';
+      }
+    };
+    update();
+  });
+}
+
+// تشغيل العدادات عند ظهور قسم القصة
+const storySection = document.getElementById('story');
+const storyObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting){
+    animateCounters();
+    storyObserver.disconnect();
+  }
+}, { threshold: 0.4 });
+storyObserver.observe(storySection);
+
+/* ========== السلايدر ========== */
+const testimonials = document.querySelectorAll('.testimonial');
+const dotsContainer = document.getElementById('sliderDots');
+let currentSlide = 0;
+
+testimonials.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', `شهادة ${i + 1}`);
+  dot.addEventListener('click', () => goToSlide(i));
+  dotsContainer.appendChild(dot);
+});
+
+function goToSlide(index){
+  testimonials[currentSlide].classList.remove('active');
+  document.querySelectorAll('.dot')[currentSlide].classList.remove('active');
+  currentSlide = index;
+  testimonials[currentSlide].classList.add('active');
+  document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+}
+
+// تبديل تلقائي
+setInterval(() => {
+  goToSlide((currentSlide + 1) % testimonials.length);
+}, 6000);
+
+/* ========== التمرير السلس ========== */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e){
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target){
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ========== التهيئة ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+  observeReveals();
+});
+</script>
+
+</body>
+            </html>
